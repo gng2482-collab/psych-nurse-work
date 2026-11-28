@@ -245,9 +245,10 @@ a{color:var(--accent)}
   padding:8px;
 }
 .compare-panels{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;
   align-items:stretch;
 }
+.compare-arrow{align-self:center;color:#D9FFF8}
 .illust-panel{
   position:relative;border-radius:11px;overflow:hidden;
   background:#F6F4EE;border:2px solid #334C6B;
@@ -278,24 +279,6 @@ a{color:var(--accent)}
 }
 .panel-metric.is-alert{
   background:rgba(68,14,14,.92);color:#FFD4CE;border-color:#FF8070;
-}
-
-/* クロスフェード（重ねて見比べる）モード */
-.compare-panels.is-xfade{
-  grid-template-columns:1fr;max-width:440px;margin:0 auto;
-}
-.compare-panels.is-xfade .illust-panel.is-yest{
-  display:none;
-}
-.xfade-layer{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  pointer-events:none;z-index:1;
-  animation:xfadeLoop 3.8s ease-in-out infinite;
-}
-@keyframes xfadeLoop{
-  0%,15%{opacity:1}
-  45%,65%{opacity:0}
-  90%,100%{opacity:1}
 }
 
 /* 画像の上に重ねる SVG アニメレイヤー */
@@ -510,43 +493,8 @@ a{color:var(--accent)}
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.08)}
 }
-@keyframes tremorShake{
-  0%,100%{transform:translate(0,0) rotate(0deg)}
-  25%{transform:translate(-2.2px,1px) rotate(-1.5deg)}
-  50%{transform:translate(2.2px,-1px) rotate(1.5deg)}
-  75%{transform:translate(-1.8px,-1px) rotate(-1deg)}
-}
-@keyframes sweatDrop{
-  0%{opacity:0;transform:translateY(-4px)}
-  35%{opacity:1;transform:translateY(0)}
-  85%{opacity:1;transform:translateY(5px)}
-  100%{opacity:0;transform:translateY(8px)}
-}
-@keyframes ringExpand{
-  0%{opacity:.92;transform:scale(.92)}
-  50%{opacity:1;transform:scale(1.06)}
-  100%{opacity:.35;transform:scale(1.16)}
-}
-@keyframes stepLeftRight{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-}
-@keyframes fastChest{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.08)}
-}
-
-.anim-tremor{transform-box:fill-box;transform-origin:center;animation:tremorShake .45s ease-in-out infinite}
-.anim-sweat{transform-box:fill-box;transform-origin:center;animation:sweatDrop 1.8s ease-in-out infinite}
-.anim-ring{transform-box:fill-box;transform-origin:center;animation:ringExpand 1.4s ease-in-out infinite}
-.anim-step-l{transform-box:fill-box;transform-origin:center;animation:stepLeftRight .9s ease-in-out infinite}
-.anim-step-r{transform-box:fill-box;transform-origin:center;animation:stepLeftRight .9s ease-in-out .45s infinite}
-.anim-chest{transform-box:fill-box;transform-origin:center;animation:fastChest .95s ease-in-out infinite}
-
 @media (prefers-reduced-motion:reduce){
-  .diff-pin-core,.xfade-layer,.anim-tremor,.anim-sweat,.anim-ring,.anim-step-l,.anim-step-r,.anim-chest{
-    animation:none!important;
-  }
+  .diff-pin-core{animation:none!important}
 }
 
 /* ---------- 全画面モード（html.is-max） ----------
@@ -1284,12 +1232,12 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* 腹部の膨満を示す赤い膨らみ矢印アニメ */
-            '<g class="anim-ring">' +
+            '<g>' +
               '<path d="M98 84 Q122 104 98 124" fill="none" stroke="#E03B2D" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/>' +
               '<path d="M111 96 L120 96 M114 108 L123 108" stroke="#E03B2D" stroke-width="2.5" stroke-linecap="round"/>' +
             '</g>' +
             /* 吐き気の波線 */
-            '<path class="anim-tremor" d="M100 34 Q108 30 114 36 T126 35" fill="none" stroke="#D96B08" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<path d="M100 34 Q108 30 114 36 T126 35" fill="none" stroke="#D96B08" stroke-width="2.2" stroke-linecap="round"/>' +
           '</svg>'
         );
       }
@@ -1307,12 +1255,12 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* 蛇口→コップの繰り返し飲水ループ矢印 */
-            '<g class="anim-ring">' +
+            '<g>' +
               '<path d="M74 128 C68 92 84 68 112 64" fill="none" stroke="#1E88E5" stroke-width="2.6" stroke-dasharray="5 3" stroke-linecap="round"/>' +
               '<polygon points="112,59 120,64 111,69" fill="#1E88E5"/>' +
             '</g>' +
             /* 頭痛の波 */
-            '<path class="anim-tremor" d="M144 26 Q154 20 158 30 M148 36 Q158 32 162 42" fill="none" stroke="#E03B2D" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<path d="M144 26 Q154 20 158 30 M148 36 Q158 32 162 42" fill="none" stroke="#E03B2D" stroke-width="2.4" stroke-linecap="round"/>' +
             /* 総量未確認ラベル */
             '<rect x="10" y="178" width="118" height="22" rx="6" fill="rgba(18,32,52,.9)" stroke="#64B5F6" stroke-width="1.4"/>' +
             '<text x="69" y="193" text-anchor="middle" fill="#E3F2FD" font-size="10" font-weight="700">飲水の総量：未確認</text>' +
@@ -1333,12 +1281,12 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* 額・首の汗アニメ */
-            '<g class="anim-sweat">' +
+            '<g>' +
               '<path d="M158 106 C155 112 155 116 158 117 C161 116 161 112 158 106 Z" fill="#64B5F6" stroke="#0D47A1" stroke-width="1"/>' +
               '<path d="M148 122 C145 128 145 132 148 133 C151 132 151 128 148 122 Z" fill="#64B5F6" stroke="#0D47A1" stroke-width="1"/>' +
             '</g>' +
             /* 首・腕の強剛（こわばり）マーク */
-            '<g class="anim-tremor">' +
+            '<g>' +
               '<path d="M88 96 L96 90 M94 104 L104 98 M146 156 L156 150" stroke="#E03B2D" stroke-width="2.6" stroke-linecap="round"/>' +
             '</g>' +
             /* 呼びかけから開眼までの間 */
@@ -1361,11 +1309,11 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* コップを持つ手の粗大な振戦アニメ */
-            '<g class="anim-tremor">' +
+            '<g>' +
               '<path d="M120 60 Q114 70 120 80 M148 60 Q154 70 148 80" fill="none" stroke="#E03B2D" stroke-width="2.5" stroke-linecap="round"/>' +
             '</g>' +
             /* 立ち上がりのふらつき矢印 */
-            '<g class="anim-ring">' +
+            '<g>' +
               '<path d="M64 155 L54 155 M112 155 L122 155" stroke="#D96B08" stroke-width="2.6" stroke-linecap="round"/>' +
             '</g>' +
             /* 夜間の下痢記録バッジ */
@@ -1388,7 +1336,7 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* 飲み込み直後の咳き込みエフェクト */
-            '<g class="anim-ring">' +
+            '<g>' +
               '<path d="M90 48 L106 42 M92 55 L110 55 M90 62 L106 68" stroke="#E03B2D" stroke-width="2.5" stroke-linecap="round"/>' +
             '</g>' +
             /* 順番バッジ：①咳き込み → ②痰が絡んだ声で返事 */
@@ -1413,7 +1361,7 @@ var DATA = {
             /* 左右のふくらはぎ径の比較メジャー表示 */
             '<line x1="58" y1="170" x2="86" y2="170" stroke="#4FD1C0" stroke-width="2.5"/>' +
             '<text x="72" y="165" text-anchor="middle" fill="#142030" font-size="9.5" font-weight="700">右</text>' +
-            '<g class="anim-ring">' +
+            '<g>' +
               '<line x1="108" y1="170" x2="148" y2="170" stroke="#E03B2D" stroke-width="3.4"/>' +
               '<polygon points="108,166 102,170 108,174" fill="#E03B2D"/>' +
               '<polygon points="148,166 154,170 148,174" fill="#E03B2D"/>' +
@@ -1421,7 +1369,7 @@ var DATA = {
             '<rect x="104" y="148" width="52" height="16" rx="4" fill="#BF3325"/>' +
             '<text x="130" y="159" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">左だけ腫脹</text>' +
             /* 胸の速い呼吸波 */
-            '<g class="anim-chest">' +
+            '<g>' +
               '<path d="M78 78 Q100 70 122 78" fill="none" stroke="#E03B2D" stroke-width="2.5" stroke-dasharray="4 3"/>' +
             '</g>' +
           '</svg>'
@@ -1441,7 +1389,7 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* 冷や汗アニメ */
-            '<g class="anim-sweat">' +
+            '<g>' +
               '<path d="M104 30 C101 36 101 40 104 41 C107 40 107 36 104 30 Z" fill="#64B5F6" stroke="#0D47A1" stroke-width="1"/>' +
               '<path d="M122 33 C119 39 119 43 122 44 C125 43 125 39 122 33 Z" fill="#64B5F6" stroke="#0D47A1" stroke-width="1"/>' +
             '</g>' +
@@ -1468,16 +1416,16 @@ var DATA = {
         return (
           '<svg class="overlay-svg" viewBox="0 0 200 215" aria-hidden="true">' +
             /* 立ち座りの上下矢印 */
-            '<g class="anim-ring">' +
+            '<g>' +
               '<path d="M156 112 L156 80" stroke="#E03B2D" stroke-width="2.8" stroke-linecap="round"/>' +
               '<polygon points="151,83 156,73 161,83" fill="#E03B2D"/>' +
             '</g>' +
             /* 左右の足を交互に踏み替える矢印アニメ */
-            '<g class="anim-step-l">' +
+            '<g>' +
               '<rect x="30" y="168" width="36" height="16" rx="5" fill="#D96B08"/>' +
               '<text x="48" y="180" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">↑右足</text>' +
             '</g>' +
-            '<g class="anim-step-r">' +
+            '<g>' +
               '<rect x="70" y="168" width="36" height="16" rx="5" fill="#BF3325"/>' +
               '<text x="88" y="180" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">↑左足</text>' +
             '</g>' +
@@ -1494,7 +1442,6 @@ var DATA = {
     sound: !!saved.sound,
     theme: saved.theme || '',
     isMax: false,
-    viewMode: 'side',   // 'side'（2枚並べる） | 'xfade'（重ねてクロスフェード比較）
     showOptions: showOptions,
     round: null,
     rounds: {}         // 場面を行き来しても、途中の問いと回答を保持する
@@ -1537,10 +1484,6 @@ var DATA = {
     var activeDetail = active ? active.detail : (sc.look || '');
     var subTag = active ? active.short : '今日の様子';
 
-    var xfadeImg = state.viewMode === 'xfade'
-      ? '<img class="xfade-layer" src="' + yImg + '" alt="昨日の様子（重ね合わせ比較）">'
-      : '';
-
     return (
       '<div class="stage-card">' +
         '<div class="diff-bar">' +
@@ -1551,25 +1494,23 @@ var DATA = {
             '</span>' : '') +
           '</div>' +
           '<div class="diff-tools">' +
-            '<button type="button" class="spot-btn ' + (state.viewMode === 'side' ? 'is-on' : '') + '" data-view-mode="side">🖼️ 2枚並べる</button>' +
-            '<button type="button" class="spot-btn ' + (state.viewMode === 'xfade' ? 'is-on' : '') + '" data-view-mode="xfade">⇄ 重ねて比較</button>' +
             (review ? '<button type="button" class="spot-btn ' + (round.showHints ? 'is-on' : '') + '" id="btn-toggle-hints" aria-pressed="' + round.showHints + '">✨ 変化の印</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="stage-box">' +
-          '<div class="compare-panels ' + (state.viewMode === 'xfade' ? 'is-xfade' : '') + '">' +
+          '<div class="compare-panels">' +
             /* 左：昨日の挿絵 */
             '<div class="illust-panel is-yest">' +
               '<span class="panel-tag is-yest">昨日（普段の様子）</span>' +
               '<span class="panel-metric">' + esc(spec.yMetric) + '</span>' +
               '<img class="scene-illust" src="' + yImg + '" alt="' + esc((sc.who && sc.who.name) || '') + 'の昨日の様子">' +
             '</div>' +
+            '<span class="compare-arrow" aria-hidden="true">→</span>' +
             /* 右：今日の挿絵＋SVG動き＋間違い探しピン */
             '<div class="illust-panel is-today">' +
-              '<span class="panel-tag is-today">' + (state.viewMode === 'xfade' ? '昨日 ⇄ 今日（重ねて比較中）' : '今日（いつもと違う！）') + '</span>' +
+              '<span class="panel-tag is-today">今日（いつもと違う！）</span>' +
               '<span class="panel-metric is-alert">' + esc(spec.tMetric) + '</span>' +
               '<img class="scene-illust" src="' + tImg + '" alt="' + esc((sc.who && sc.who.name) || '') + 'の今日の様子：' + esc(sc.look || '') + '">' +
-              xfadeImg +
               (review && round.showHints && spec.svgOverlay ? spec.svgOverlay() : '') +
               pinsHTML +
             '</div>' +
@@ -1945,16 +1886,12 @@ var DATA = {
     /* 図の操作で問いと解説のスクロール位置を動かさない。 */
     var left = app.querySelector('.left-pane');
     left.addEventListener('click', function (e) {
-      var control = e.target.closest('[data-view-mode], #btn-toggle-hints, [data-spot], [data-compare-spot]');
+      var control = e.target.closest('#btn-toggle-hints, [data-spot], [data-compare-spot]');
       if (!control) return;
-      var mode = control.getAttribute('data-view-mode');
       var compareSpot = control.getAttribute('data-compare-spot');
       var spot = compareSpot === null ? control.getAttribute('data-spot') : compareSpot;
       var selector = '#btn-toggle-hints';
-      if (mode) {
-        state.viewMode = mode;
-        selector = '[data-view-mode="' + mode + '"]';
-      } else if (spot !== null) {
+      if (spot !== null) {
         round.showHints = true;
         round.activeSpot = Number(spot);
         round.foundSpots[spot] = true;
